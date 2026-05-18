@@ -132,6 +132,10 @@ class Route {
 		return `https://api-${ this.random_api_num }.exptech.${this.random_global_url}/api/v${ version }`;
 	}
 
+	earthquakeReportBaseUrl(version = this.version) {
+		return `https://api.core.exptech.dev/api/v${ version }/eq/report`;
+	}
+
 	/**
    * @template {number} version
    * @param {version} version
@@ -161,7 +165,7 @@ class Route {
    * @returns {`${BaseUrl}/eq/report?limit=${limit}&key=${key}`}
    */
 	earthquakeReportList(limit = "") {
-		return this.randomApiBaseUrl() + `/eq/report?limit=${limit}${this.key == "" ? "" : `&key=${this.key}`}`;
+		return this.earthquakeReportBaseUrl() + `?limit=${limit}${this.key == "" ? "" : `&key=${this.key}`}`;
 	}
 
 	/**
@@ -170,7 +174,7 @@ class Route {
    * @returns {`${BaseUrl}/eq/report/${id}`}
    */
 	earthquakeReport(id) {
-		return this.randomApiBaseUrl() + `/eq/report/${id}`;
+		return this.earthquakeReportBaseUrl() + `/${id}`;
 	}
 
 	/**
